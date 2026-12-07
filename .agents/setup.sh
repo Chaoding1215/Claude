@@ -20,7 +20,7 @@ if [ "${#MISSING_APT[@]}" -gt 0 ]; then
 fi
 
 # 2. Install Python dependencies for ppt-master, cyber-ppt, and distill-slide-style
-REQ_FILE="$REPO_ROOT/.claude/skills/ppt-master/requirements.txt"
+REQ_FILE="$REPO_ROOT/.agents/skills/ppt-master/requirements.txt"
 if [ -f "$REQ_FILE" ]; then
   python3 -m pip install --no-input -q -r "$REQ_FILE" cairosvg PyYAML pdfplumber
 else
@@ -41,13 +41,12 @@ fi
 NODE_EXPORT="export NODE_PATH=\"${NODE_GLOBAL_ROOT}\${NODE_PATH:+:\$NODE_PATH}\""
 grep -qxF "$NODE_EXPORT" "$HOME/.bashrc" || echo "$NODE_EXPORT" >> "$HOME/.bashrc"
 
-# 4. Symlink repository skills into ~/.agents/skills and ~/.claude/skills
-if [ -d "$REPO_ROOT/.claude/skills" ]; then
-  mkdir -p "$HOME/.agents/skills" "$HOME/.claude/skills"
-  for skill_dir in "$REPO_ROOT/.claude/skills"/*/; do
+# 4. Symlink repository skills into ~/.agents/skills for global discovery
+if [ -d "$REPO_ROOT/.agents/skills" ]; then
+  mkdir -p "$HOME/.agents/skills"
+  for skill_dir in "$REPO_ROOT/.agents/skills"/*/; do
     [ -d "$skill_dir" ] || continue
     skill_name="$(basename "$skill_dir")"
     ln -sfn "$skill_dir" "$HOME/.agents/skills/$skill_name"
-    ln -sfn "$skill_dir" "$HOME/.claude/skills/$skill_name"
   done
 fi

@@ -41,6 +41,7 @@ This workflow is **independent**: it owns the source-acquisition step when no fi
 
 | IDE | Web search | Web fetch |
 |---|---|---|
+| Antigravity | `google_search` | `browse` (or `web_to_md.py`) |
 | Claude Code | `WebSearch` | `WebFetch` |
 | Cursor / Codebuddy / VS Code + Copilot | provider-equivalent built-in | provider-equivalent built-in |
 | None available | — | fallback below |

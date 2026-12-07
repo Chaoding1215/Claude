@@ -1,4 +1,4 @@
-# ppt-master engine is fully vendored (see .claude/skills/ppt-master/)
+# ppt-master engine is fully vendored (see .agents/skills/ppt-master/)
 __pycache__/
 *.pyc
 .distill-cache/

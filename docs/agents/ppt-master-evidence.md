@@ -4,7 +4,7 @@ Scope: **ppt-master Strategist only.** This is an opt-in reference that operatio
 two gaps left open by `strategist.md` — what to do when source material is too thin to
 fill a page, and how to handle conflicting figures in the source. It does **not** change
 default pipeline behavior and it does **not** override any rule in
-[`.claude/skills/ppt-master/references/strategist.md`](../../.claude/skills/ppt-master/references/strategist.md);
+[`.agents/skills/ppt-master/references/strategist.md`](../../.agents/skills/ppt-master/references/strategist.md);
 on any conflict, `strategist.md` wins.
 
 The distilled discipline below is adapted from the MBB evidence method in the `cyber-ppt`
@@ -42,7 +42,7 @@ lowest cost first — never silently pad:
 | 1 | **Merge adjacent thin pages** | none | Preferred. Fold the under-supplied page into a neighbor; drop the now-redundant `page_rhythm` slot. Keeps the deck honest instead of stretched. |
 | 2 | **Re-scope the page** | none | Narrow the claim to what the evidence actually supports. A `dense` page with two facts becomes a `breathing` or `anchor` page landing one idea. Update `page_rhythm` in **both** `design_spec.md` §IX and `spec_lock.md`. |
 | 3 | **Ask the user for more material** | low | The user supplies the missing document / figures. This is the only way to add facts and stay inside the source. |
-| 4 | **Targeted `topic-research` for one gap** | medium | Only with the user's go-ahead. Runs the existing [`topic-research`](../../.claude/skills/ppt-master/workflows/topic-research.md) workflow scoped to the single missing fact, and **marks the result as network-sourced, needs verification** in `design_spec.md`. This is the one path that reaches outside the source, so it is explicit and attributed, never silent. |
+| 4 | **Targeted `topic-research` for one gap** | medium | Only with the user's go-ahead. Runs the existing [`topic-research`](../../.agents/skills/ppt-master/workflows/topic-research.md) workflow scoped to the single missing fact, and **marks the result as network-sourced, needs verification** in `design_spec.md`. This is the one path that reaches outside the source, so it is explicit and attributed, never silent. |
 
 **Hard rule (inherited, not weakened):** never invent a figure, projection, or claim to fill
 space. Padding a page with fabricated substance is a worse outcome than a shorter, honest deck.
@@ -69,7 +69,7 @@ The asymmetry with §2 is the whole point:
 
 This is a discipline, not a machine gate: no checker measures "dense enough" (the adjacent
 measured check is the fidelity gate, and it is scoped to template decks, not density). The nearest
-enforcement is [`blueprint-preview`](../../.claude/skills/ppt-master/workflows/blueprint-preview.md),
+enforcement is [`blueprint-preview`](../../.agents/skills/ppt-master/workflows/blueprint-preview.md),
 the opt-in gate that lets the user confirm a page's realized density against its intent before the
 rest of the deck is committed. `strategist.md` remains authoritative for `page_rhythm`.
 

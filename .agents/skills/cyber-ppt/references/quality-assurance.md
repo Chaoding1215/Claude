@@ -1,4 +1,4 @@
-﻿# 质量检查
+# 质量检查
 
 ## 双层 QA
 
@@ -277,7 +277,7 @@ python scripts/validate_pptx.py path/to/deck.pptx --manifest path/to/slide_manif
 1. `scripts/build_content_lock.py` 生成 `slide_content_lock`；
 2. `scripts/build_component_signature.py` 冻结组件签名；
 3. `scripts/measure_blueprint.py` 生成 `visual_element_registry`；
-4. `scripts/export_ppt_render.ps1` 用 PowerPoint 导出 PNG；
+4. `scripts/export_ppt_render.sh`（Linux / Antigravity 环境，使用 LibreOffice + `pdftoppm`）或 `scripts/export_ppt_render.ps1`（Windows PowerPoint）导出 PNG；
 5. `scripts/compare_render.py` 生成 bbox / pixel diff 和 overlay；
 6. `scripts/build_visual_qa_gate.py` 根据外部证据生成 `visual_qa_gate.json`；
 7. `scripts/build_rework_report.py` 输出返工清单；

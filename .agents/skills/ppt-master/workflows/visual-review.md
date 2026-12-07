@@ -95,7 +95,7 @@ The orchestrator prompt must be self-contained and is the **single** place where
 - Dispatch contract reference: rubric [§6](../references/visual-review.md#6-dispatch--messaging-contract) (batched parallel spawn, self-contained prompts, mandatory `SendMessage` on idle, anonymous-name tolerance)
 - Subagent forbid list: do not edit any other page, `design_spec.md`, `spec_lock.md`, `animations.json`, `image_prompts.json`, or `images/`
 
-**Host compatibility**: `TeamCreate` and `SendMessage` are Claude-Code-specific multi-agent primitives. On hosts without those primitives (Cursor, VS Code + Copilot, Codebuddy, etc.) the main agent processes batches sequentially — same partitioning, same per-batch prompts, no parallel dispatch. Token savings from shared fixed inputs still apply; wall-clock time grows roughly N/K-fold.
+**Host compatibility**: `TeamCreate` and `SendMessage` are Claude-Code-specific multi-agent primitives. On **Antigravity**, spawn batch workers in parallel using `invoke_subagent` (with `TypeName: "self"`, one subagent per batch of ≤ K pages) and coordinate follow-ups with `send_message`, keeping the same partitioning, self-contained prompts, and forbid list (and use `.agents/skills/ppt-master/scripts/visual_review.py` / `.agents/skills/ppt-master/references/visual-review.md` as the skill paths). On hosts without subagent primitives (Cursor, VS Code + Copilot, Codebuddy, etc.) the main agent processes batches sequentially — same partitioning, same per-batch prompts, no parallel dispatch. Token savings from shared fixed inputs still apply; wall-clock time grows roughly N/K-fold.
 
 ---
 
