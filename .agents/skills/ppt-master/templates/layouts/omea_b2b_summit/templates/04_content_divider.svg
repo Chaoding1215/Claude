@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="omea_b2b_summit_master" data-pptx-master-name="OMEA B2B Summit" data-pptx-layout="content_divider" data-pptx-layout-name="Content Divider">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#1D1D1A" data-pptx-layer="master" data-pptx-editable="false" />
+  <rect id="content_divider-background" x="0" y="0" width="1280" height="720" fill="#000000" data-pptx-layer="layout" data-pptx-editable="false" />
+  <g id="content_divider-title-slot" data-pptx-placeholder="title" data-pptx-bounds="120 300 1040 120">
+    <text x="640" y="380" text-anchor="middle" xml:space="preserve" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="64" fill="#FFC000" font-weight="bold" id="content_divider-title-carrier" data-pptx-carrier="true">{{DIVIDER_TITLE}}</text>
+  </g>
+</svg>

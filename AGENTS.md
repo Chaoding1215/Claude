@@ -9,8 +9,10 @@ This repository is configured for **Antigravity** cloud environments and bundles
 
 ## Bundled Skills (`.agents/skills/`)
 
-- **`ppt-master`** ([`.agents/skills/ppt-master/SKILL.md`](.agents/skills/ppt-master/SKILL.md)): Multi-format source-to-SVG-to-PPTX presentation pipeline.
-  - **Evidence & density discipline (opt-in)**: When the `ppt-master` Strategist encounters thin source material or conflicting figures, consult [`docs/agents/ppt-master-evidence.md`](docs/agents/ppt-master-evidence.md) (opt-in; does not override `strategist.md`).
+- **`ppt-master` (v6.11.0)** ([`.agents/skills/ppt-master/SKILL.md`](.agents/skills/ppt-master/SKILL.md)): Multi-format source-to-SVG-to-PPTX presentation pipeline (`generate-pptx`, `create-template`, `edit-native-pptx`).
+  - **Custom workspaces**: Official [`huawei`](.agents/skills/ppt-master/templates/brands/huawei/templates/design_spec.md) brand (with corporate lockup & `[fact]` palette) and three structured layout systems: [`blm_strategy`](.agents/skills/ppt-master/templates/layouts/blm_strategy/templates/design_spec.md), [`omea_b2b_summit`](.agents/skills/ppt-master/templates/layouts/omea_b2b_summit/templates/design_spec.md), and [`financial_briefing_dense`](.agents/skills/ppt-master/templates/layouts/financial_briefing_dense/templates/design_spec.md).
+  - **Opt-in pilot preview**: [`blueprint-preview`](.agents/skills/ppt-master/workflows/stages/blueprint-preview.md) (explicit user request at start of Generate Step 6).
+  - **Evidence & density discipline (opt-in)**: When the `ppt-master` Strategist encounters thin source material or conflicting figures, consult [`docs/agents/ppt-master-evidence.md`](docs/agents/ppt-master-evidence.md) (opt-in; complements `mbb-consulting` Style and does not override `strategist.md`).
 - **`cyber-ppt`** ([`.agents/skills/cyber-ppt/SKILL.md`](.agents/skills/cyber-ppt/SKILL.md)): MBB-style consulting presentation workflow using evidence tables, SCR storylines, ImageGen blueprints, PptxGenJS Stage 3 reconstruction, and strict visual/structural QA.
 - **`distill-slide-style`** ([`.agents/skills/distill-slide-style/SKILL.md`](.agents/skills/distill-slide-style/SKILL.md)): Incremental corpus mining for PPTX/PDF decks to produce versioned style specifications.
 

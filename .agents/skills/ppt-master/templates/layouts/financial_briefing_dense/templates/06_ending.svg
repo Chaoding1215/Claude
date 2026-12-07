@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" data-pptx-master="financial_briefing_dense_master" data-pptx-master-name="Financial Briefing Dense" data-pptx-layout="ending" data-pptx-layout-name="Ending">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#1D1D1A" data-pptx-layer="master" data-pptx-editable="false" />
+  <g id="ending-title-slot" data-pptx-placeholder="title" data-pptx-bounds="120 32 1040 60">
+    <text x="640" y="70" text-anchor="middle" xml:space="preserve" font-family="Arial, sans-serif" font-size="28" fill="#FFC000" font-weight="bold" id="ending-title-carrier" data-pptx-carrier="true">{{CLOSING_MESSAGE}}</text>
+  </g>
+  <g id="shape-quadrant-1" data-pptx-bounds="80 140 520 266">
+    <rect x="80" y="140" width="520" height="240" fill="none" stroke="#A6A6A6" stroke-width="1" />
+    <text x="340" y="400" text-anchor="middle" xml:space="preserve" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF">{{QUADRANT_N_LABEL}}</text>
+  </g>
+  <g id="shape-quadrant-2" data-pptx-bounds="680 140 520 266">
+    <rect x="680" y="140" width="520" height="240" fill="none" stroke="#A6A6A6" stroke-width="1" />
+    <text x="940" y="400" text-anchor="middle" xml:space="preserve" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF">{{QUADRANT_N_LABEL}}</text>
+  </g>
+  <g id="shape-quadrant-3" data-pptx-bounds="80 420 520 266">
+    <rect x="80" y="420" width="520" height="240" fill="none" stroke="#A6A6A6" stroke-width="1" />
+    <text x="340" y="680" text-anchor="middle" xml:space="preserve" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF">{{QUADRANT_N_LABEL}}</text>
+  </g>
+  <g id="shape-quadrant-4" data-pptx-bounds="680 420 520 266">
+    <rect x="680" y="420" width="520" height="240" fill="none" stroke="#A6A6A6" stroke-width="1" />
+    <text x="940" y="680" text-anchor="middle" xml:space="preserve" font-family="Arial, sans-serif" font-size="16" fill="#FFFFFF">{{QUADRANT_N_LABEL}}</text>
+  </g>
+</svg>

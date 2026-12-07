@@ -3,12 +3,21 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
+
+from slide_roster import discover_slide_svgs
+
+
+class NotesFileReadError(RuntimeError):
+    """Report a matched notes file that cannot be decoded or read."""
 
 
 def find_svg_files(
     project_path: Path,
     source: str = 'output',
+    *,
+    allow_fallback: bool = True,
 ) -> tuple[list[Path], str]:
     """Find SVG files in the project.
 
@@ -16,8 +25,10 @@ def find_svg_files(
         project_path: Project directory path.
         source: SVG source directory alias or name.
             - 'output': svg_output (hand-authored source; native default)
-            - 'final': svg_final (post-processed; legacy SVG-image path source)
+            - 'final': svg_final (post-processed preview; diagnostic input)
             - or any subdirectory name
+        allow_fallback: Try svg_output and then the project root when the
+            requested directory is missing.
 
     Returns:
         (list_of_svg_files, actual_directory_name) tuple.
@@ -31,6 +42,8 @@ def find_svg_files(
     svg_dir = project_path / dir_name
 
     if not svg_dir.exists():
+        if not allow_fallback:
+            return [], dir_name
         print(f"  Warning: {dir_name} directory does not exist, trying svg_output")
         dir_name = 'svg_output'
         svg_dir = project_path / dir_name
@@ -42,7 +55,7 @@ def find_svg_files(
         else:
             return [], ''
 
-    return sorted(svg_dir.glob('*.svg')), dir_name
+    return discover_slide_svgs(svg_dir), dir_name
 
 
 def find_notes_files(
@@ -63,10 +76,15 @@ def find_notes_files(
         Dict mapping SVG filename stem to notes content.
     """
     notes_dir = project_path / 'notes'
-    notes: dict[str, str] = {}
+    roundtrip = (
+        (project_path / 'analysis' / 'roundtrip_manifest.json').is_file()
+        or (project_path / 'authoring-svg-flat').is_dir()
+    )
+    index_notes: dict[str, tuple[Path, str]] = {}
+    filename_notes: dict[str, tuple[Path, str]] = {}
 
     if not notes_dir.exists():
-        return notes
+        return {}
 
     svg_stems_mapping: dict[str, int] = {}
     svg_index_mapping: dict[int, str] = {}
@@ -76,26 +94,43 @@ def find_notes_files(
             svg_index_mapping[i] = svg_path.stem
 
     for notes_file in notes_dir.glob('*.md'):
+        stem = notes_file.stem
+
+        # Try index-based matching (backward compat with slide01.md format).
+        match = None if roundtrip else re.search(r'slide[_]?(\d+)', stem)
+        mapped_stem = (
+            svg_index_mapping.get(int(match.group(1)))
+            if match
+            else None
+        )
+        filename_match = stem in svg_stems_mapping
+        if mapped_stem is None and not filename_match:
+            continue
+
         try:
-            with open(notes_file, 'r', encoding='utf-8') as f:
-                content = f.read().strip()
-            if not content:
-                continue
+            # Leading indentation distinguishes an ATX heading from literal text.
+            content = notes_file.read_text(encoding='utf-8').rstrip()
+        except (OSError, UnicodeError) as exc:
+            raise NotesFileReadError(
+                f"Cannot read matched notes file {notes_file}: {exc}"
+            ) from exc
+        if not content:
+            continue
 
-            stem = notes_file.stem
+        if mapped_stem:
+            index_notes[mapped_stem] = (notes_file, content)
 
-            # Try index-based matching (backward compat with slide01.md format)
-            match = re.search(r'slide[_]?(\d+)', stem)
-            if match:
-                index = int(match.group(1))
-                mapped_stem = svg_index_mapping.get(index)
-                if mapped_stem:
-                    notes[mapped_stem] = content
+        if filename_match:
+            filename_notes[stem] = (notes_file, content)
 
-            # Filename-based matching (overrides index-based)
-            if stem in svg_stems_mapping:
-                notes[stem] = content
-        except Exception:
-            pass
-
-    return notes
+    # Apply filename priority after collecting both modes, regardless of glob order.
+    for stem, (notes_file, _content) in filename_notes.items():
+        indexed = index_notes.get(stem)
+        if indexed is not None and indexed[0] != notes_file:
+            print(
+                f"  Note: {stem}.svg uses filename-matched notes {notes_file} "
+                f"instead of index-matched {indexed[0]}",
+                file=sys.stderr,
+            )
+    index_notes.update(filename_notes)
+    return {stem: content for stem, (_path, content) in index_notes.items()}

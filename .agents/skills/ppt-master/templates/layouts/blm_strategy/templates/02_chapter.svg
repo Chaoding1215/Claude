@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-master="blm_strategy_master" data-pptx-master-name="BLM Strategy" data-pptx-layout="chapter" data-pptx-layout-name="Chapter Divider">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+  <rect id="chapter-background" x="0" y="0" width="1280" height="720" fill="#0070C0" data-pptx-layer="layout" data-pptx-editable="false" />
+  <g id="chapter-heading" data-pptx-bounds="120 200 1100 291">
+    <text x="120" y="320" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="120" font-weight="bold" fill="#FFFFFF" fill-opacity="0.28">{{CHAPTER_NUM}}</text>
+    <rect x="120" y="360" width="80" height="6" fill="#BBE0E3" />
+    <text x="120" y="440" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="44" font-weight="bold" fill="#FFFFFF">{{CHAPTER_TITLE}}</text>
+    <text x="120" y="484" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="20" fill="#D4EAF5">{{CHAPTER_DESC}}</text>
+  </g>
+  <g id="decoration" data-pptx-bounds="0 700 1280 10">
+    <line x1="0" y1="700" x2="1280" y2="700" stroke="#BBE0E3" stroke-opacity="0.4" stroke-width="1" />
+  </g>
+</svg>

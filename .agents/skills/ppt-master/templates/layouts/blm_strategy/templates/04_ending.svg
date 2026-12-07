@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-master="blm_strategy_master" data-pptx-master-name="BLM Strategy" data-pptx-layout="ending" data-pptx-layout-name="Ending">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+  <g id="ending-wordmark" data-pptx-bounds="268 292 744 155">
+    <text x="640" y="380" text-anchor="middle" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-style="italic" font-size="88" font-weight="bold">
+      <tspan fill="#0070C0">{{THANK_YOU}}</tspan>
+    </text>
+    <text x="640" y="440" text-anchor="middle" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="20" fill="#666666">{{CLOSING_MESSAGE}}</text>
+  </g>
+  <g id="decoration" data-pptx-bounds="0 660 1280 12">
+    <rect x="0" y="660" width="1280" height="12" fill="#B7ECFF" />
+  </g>
+</svg>

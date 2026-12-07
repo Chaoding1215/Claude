@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-master="blm_strategy_master" data-pptx-master-name="BLM Strategy" data-pptx-layout="content_text" data-pptx-layout-name="Content Text">
+  <rect id="master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false" />
+  <g id="content_text-title-slot" data-pptx-placeholder="title" data-pptx-bounds="48 24 1184 64">
+    <text x="64" y="70" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="30" font-weight="bold" fill="#0070C0" id="content_text-title-carrier" data-pptx-carrier="true">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="content-text-block" data-pptx-bounds="64 110 1152 520">
+    <rect x="64" y="110" width="1152" height="520" fill="none" stroke="#D4EAF5" stroke-width="1.5" rx="4" />
+    <text x="96" y="164" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="18" fill="#000000">
+      <tspan fill="#C00000" font-weight="bold">1. </tspan>{{CONTENT_AREA}}</text>
+    <text x="96" y="228" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="18" fill="#000000">
+      <tspan fill="#C00000" font-weight="bold">2. </tspan>{{CONTENT_AREA}}</text>
+    <text x="96" y="292" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="18" fill="#000000">
+      <tspan fill="#C00000" font-weight="bold">3. </tspan>{{CONTENT_AREA}}</text>
+    <text x="96" y="356" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="18" fill="#000000">
+      <tspan fill="#C00000" font-weight="bold">4. </tspan>{{CONTENT_AREA}}</text>
+    <line x1="96" y1="500" x2="1184" y2="500" stroke="#E5E5E5" stroke-width="1" />
+    <text x="96" y="560" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="18" fill="#000000">{{CONTENT_AREA}}</text>
+  </g>
+  <g id="footer" data-pptx-bounds="0 660 1280 48">
+    <rect x="0" y="660" width="1280" height="48" fill="#0070C0" />
+    <text x="640" y="690" text-anchor="middle" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">{{KEY_MESSAGE}}</text>
+  </g>
+</svg>
