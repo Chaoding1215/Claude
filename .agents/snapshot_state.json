@@ -1,0 +1,53 @@
+{
+  "drive_workspace": {
+    "root_name": "PPT_Pipeline_Workspace",
+    "root_id": "102RCvn-aJEofeWIZU_aqT6KHpNB21-vy",
+    "root_url": "https://drive.google.com/drive/folders/102RCvn-aJEofeWIZU_aqT6KHpNB21-vy",
+    "zones": {
+      "01_原始输入区": "14nhWh1UFS6c6aYPofDLyfIr4tQjUIDJy",
+      "02_中间加工区": "14hGBD0ppTxrzJzQn_iKTCbTGZXupTUGB",
+      "03_成品优化区": "1W5rFfStbwTBc1Cu29eyM7sc23rtXzY-6"
+    },
+    "reference_folders": {
+      "胶片专项": "1tneXZlt8snqZlK5OfGkhMyBHBtLuZwgv"
+    }
+  },
+  "active_work": {
+    "task": "环境幂等重建与覆写式快照就绪；已检测到 01_原始输入区 新资料（Orange集团全板块云洞察 / PDF）",
+    "stage": "intake_ready",
+    "next_action": "新对话中可直接从 01_原始输入区 拉取 Orange集团全板块云洞察.pdf，按需组合 huawei + mbb-consulting + blm_strategy/financial_briefing_dense 启动 PPT 管线",
+    "blockers": "无"
+  },
+  "settled_decisions": [
+    "活跃开发分支为 `antigravity-ppt-pipeline`（旧 `custom-ppt-master-clean` 与 `env-setup` 分支已删除）",
+    "`ppt-master` 已升级至 `v6.11.0`；保留官方 `huawei` Brand、3 套业务 Layout（`blm_strategy` / `omea_b2b_summit` / `financial_briefing_dense`）、`blueprint-preview` 与 `ppt-master-evidence.md`",
+    "已显式放弃旧版 5a（`_check_page_layouts_resolve` patch）与 5b（`verify_template_fidelity.py`），不再引入上游核心校验器补丁",
+    "华为品牌字体统一使用 CSS 栈 `Arial, \"Microsoft YaHei\", sans-serif`（由 `svg_to_pptx.py` 自动写 `<a:latin>` + `<a:ea>`），禁止手动拆 `<tspan>`",
+    "`cyber-ppt` 在 Linux/Antigravity 环境下使用 `PptxGenJS` + `export_ppt_render.sh`（LibreOffice + pdftoppm）+ `merge_verified_pages.py`（无损 OOXML 合并）"
+  ],
+  "drive_inventory": {
+    "01_原始输入区": [
+      {
+        "name": "Orange集团全板块云洞察",
+        "id": "1RpBm3ULM6u_LwzH4YPepxh3sQfyfMWI4105mbM0B9gE",
+        "mimeType": "application/vnd.google-apps.document",
+        "modifiedTime": "2026-12-09 13:06:31"
+      },
+      {
+        "name": "Orange集团全板块云洞察.pdf",
+        "id": "1Yc0xW3FhUE-e9fFaL14t0PZfM6ccIKNw",
+        "mimeType": "application/pdf",
+        "modifiedTime": "2026-12-09 13:08:10"
+      }
+    ],
+    "02_中间加工区": [
+      {
+        "name": "CONTEXT_SNAPSHOT.md",
+        "id": "1HFIkiyj3u2BohWPt9B5AB45BrZf4BrAZ",
+        "mimeType": "text/markdown",
+        "modifiedTime": "2026-12-09 13:16:09"
+      }
+    ],
+    "03_成品优化区": []
+  }
+}
