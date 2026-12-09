@@ -10,7 +10,7 @@ This repository is configured for **Antigravity** cloud environments and bundles
 ## Session Continuity & Overwrite Snapshot
 
 - **New-session zero-noise handoff**: At the start of a new conversation, read [`CONTEXT_SNAPSHOT.md`](CONTEXT_SNAPSHOT.md) once to restore Google Drive folder IDs (`PPT_Pipeline_Workspace` and its 3 zones), active task state, and settled architectural decisions before asking questions.
-- **Overwrite-only rule**: Never append history logs to the snapshot, and never place scripts or snapshot files inside Google Drive `02_中间加工区`. After completing a milestone or before ending a session, overwrite [`CONTEXT_SNAPSHOT.md`](CONTEXT_SNAPSHOT.md) in the workspace root via:
+- **Overwrite-only rule**: Never append history logs to the snapshot, and never place scripts or snapshot files inside any Google Drive zone (`01_原始输入区` / `02_中间加工区` / `03_成品优化区` — all three zones store content documents and presentation deliverables only). After completing a milestone or before ending a session, overwrite [`CONTEXT_SNAPSHOT.md`](CONTEXT_SNAPSHOT.md) in the workspace root via:
   `python3 snapshot.py update --task "..." --stage "..." --next "..." --sync-drive`
 
 ## Bundled Skills (`.agents/skills/`)

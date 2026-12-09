@@ -6,8 +6,8 @@
 
 | Field | Value |
 |---|---|
-| Snapshot Updated | `2026-12-09 13:26 UTC` |
-| Branch / HEAD | `antigravity-ppt-pipeline` @ `855c565` |
+| Snapshot Updated | `2026-12-09 13:30 UTC` |
+| Branch / HEAD | `antigravity-ppt-pipeline` @ `5e36488` |
 | Bundled Skills | `cyber-ppt`, `distill-slide-style`, `ppt-master` (`ppt-master` **v6.11.0**) |
 | Custom Assets | Brand: `huawei` · Layouts: `blm_strategy`, `omea_b2b_summit`, `financial_briefing_dense` · Stage: `blueprint-preview` · Doc: `docs/agents/ppt-master-evidence.md` |
 | Fast Env Rebuild | `bash setup.sh --verify`（新云环境由 `.agents/environment.json` 自动触发） |
@@ -39,7 +39,7 @@
 - 已显式放弃旧版 5a（`_check_page_layouts_resolve` patch）与 5b（`verify_template_fidelity.py`），不再引入上游核心校验器补丁
 - 华为品牌字体统一使用 CSS 栈 `Arial, "Microsoft YaHei", sans-serif`（由 `svg_to_pptx.py` 自动写 `<a:latin>` + `<a:ea>`），禁止手动拆 `<tspan>`
 - `cyber-ppt` 在 Linux/Antigravity 环境下使用 `PptxGenJS` + `export_ppt_render.sh`（LibreOffice + pdftoppm）+ `merge_verified_pages.py`（无损 OOXML 合并）
-- Google Drive `02_中间加工区` 仅存放 PPT 加工中间产物，不放置任何脚本或快照文件（快照仅保留在仓库根目录 `CONTEXT_SNAPSHOT.md`）
+- Google Drive `PPT_Pipeline_Workspace` 全部三个分区（`01_原始输入区`、`02_中间加工区`、`03_成品优化区`）仅存放内容文档与业务产物，不放置任何脚本或快照文件（脚本与快照仅保留在仓库根目录）
 
 ## 5. Refresh Command
 
