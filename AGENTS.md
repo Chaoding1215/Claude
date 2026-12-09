@@ -4,14 +4,14 @@ This repository is configured for **Antigravity** cloud environments and bundles
 
 ## Cloud Environment Setup
 
-- **Auto-rebuild**: [`.agents/environment.json`](.agents/environment.json) invokes [`.agents/setup.sh`](.agents/setup.sh) on every new cloud session. Warm re-runs use SHA-256 + import preflight (`bash .agents/setup.sh --verify`) to verify readiness in under 1 second.
+- **Auto-rebuild**: [`.agents/environment.json`](.agents/environment.json) invokes [`setup.sh`](setup.sh) on every new cloud session. Warm re-runs use SHA-256 + import preflight (`bash setup.sh --verify`) to verify readiness in ~1 second.
 - **Installed toolchain**: LibreOffice Impress (`libreoffice`), Poppler (`pdftoppm`), Pandoc, FFmpeg, Python dependencies (`ppt-master` v6.11.0 incl. `skia-pathops`/`uharfbuzz`, `cairosvg`, `PyYAML`, `pdfplumber`, `python-pptx`, `Pillow`, `numpy`, Playwright + Chromium), and global Node `pptxgenjs` (with `NODE_PATH` persisted in `~/.bashrc`).
 
 ## Session Continuity & Overwrite Snapshot
 
-- **New-session zero-noise handoff**: At the start of a new conversation, read [`.agents/CONTEXT_SNAPSHOT.md`](.agents/CONTEXT_SNAPSHOT.md) once to restore Google Drive folder IDs (`PPT_Pipeline_Workspace` and its 3 zones), active task state, and settled architectural decisions before asking questions.
-- **Overwrite-only rule**: Never append history logs to the snapshot. After completing a milestone or before ending a session, overwrite [`.agents/CONTEXT_SNAPSHOT.md`](.agents/CONTEXT_SNAPSHOT.md) (and its in-place mirror in Drive `02_中间加工区`) via:
-  `python3 .agents/snapshot.py update --task "..." --stage "..." --next "..." --sync-drive --upload-drive`
+- **New-session zero-noise handoff**: At the start of a new conversation, read [`CONTEXT_SNAPSHOT.md`](CONTEXT_SNAPSHOT.md) once to restore Google Drive folder IDs (`PPT_Pipeline_Workspace` and its 3 zones), active task state, and settled architectural decisions before asking questions.
+- **Overwrite-only rule**: Never append history logs to the snapshot. After completing a milestone or before ending a session, overwrite [`CONTEXT_SNAPSHOT.md`](CONTEXT_SNAPSHOT.md) (and its in-place mirror in Drive `02_中间加工区`) via:
+  `python3 snapshot.py update --task "..." --stage "..." --next "..." --sync-drive --upload-drive`
 
 ## Bundled Skills (`.agents/skills/`)
 

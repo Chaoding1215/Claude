@@ -6,11 +6,11 @@
 
 | Field | Value |
 |---|---|
-| Snapshot Updated | `2026-12-09 13:16 UTC` |
-| Branch / HEAD | `antigravity-ppt-pipeline` @ `1fcb694` |
+| Snapshot Updated | `2026-12-09 13:22 UTC` |
+| Branch / HEAD | `antigravity-ppt-pipeline` @ `de9240a` |
 | Bundled Skills | `cyber-ppt`, `distill-slide-style`, `ppt-master` (`ppt-master` **v6.11.0**) |
 | Custom Assets | Brand: `huawei` · Layouts: `blm_strategy`, `omea_b2b_summit`, `financial_briefing_dense` · Stage: `blueprint-preview` · Doc: `docs/agents/ppt-master-evidence.md` |
-| Fast Env Rebuild | `bash .agents/setup.sh --verify`（新云环境由 `.agents/environment.json` 自动触发） |
+| Fast Env Rebuild | `bash setup.sh --verify`（新云环境由 `.agents/environment.json` 自动触发） |
 
 ## 2. Google Drive Workspace
 
@@ -43,5 +43,5 @@
 ## 5. Refresh Command
 
 ```bash
-python3 .agents/snapshot.py update --task "<当前任务>" --stage "<阶段>" --next "<下一步>" --sync-drive --upload-drive
+python3 snapshot.py update --task "<当前任务>" --stage "<阶段>" --next "<下一步>" --sync-drive --upload-drive
 ```

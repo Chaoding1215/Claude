@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 START_NS="$(date +%s%N 2>/dev/null || echo 0)"
 
 FORCE=0
@@ -11,7 +11,7 @@ for arg in "$@"; do
     --force) FORCE=1 ;;
     --verify) VERIFY=1 ;;
     -h|--help)
-      echo "Usage: bash .agents/setup.sh [--force] [--verify]"
+      echo "Usage: bash setup.sh [--force] [--verify]"
       exit 0
       ;;
     *)
@@ -110,7 +110,7 @@ if [ "$VERIFY" -eq 1 ]; then
     gh auth status >/dev/null 2>&1 && GH_STATE="logged_in" || GH_STATE="not_logged_in"
   fi
   echo "[READY] elapsed=${ELAPSED_MS}ms | pip_reinstalled=${NEED_PIP} | skills=[${SKILLS% }] | gdrive=${GDRIVE_STATE} | gh=${GH_STATE}"
-  if [ -f "$REPO_ROOT/.agents/CONTEXT_SNAPSHOT.md" ]; then
-    echo "[SNAPSHOT] $REPO_ROOT/.agents/CONTEXT_SNAPSHOT.md"
+  if [ -f "$REPO_ROOT/CONTEXT_SNAPSHOT.md" ]; then
+    echo "[SNAPSHOT] $REPO_ROOT/CONTEXT_SNAPSHOT.md"
   fi
 fi

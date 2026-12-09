@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Overwrite-style context snapshot manager for zero-noise session handoff.
 
-Maintains a single live state file (.agents/snapshot_state.json) and renders a
-compact, overwrite-only Markdown snapshot (.agents/CONTEXT_SNAPSHOT.md) that any
-new Antigravity conversation can read on Turn 1 to restore Drive anchors, active
-task state, and settled decisions without historical log noise.
+Maintains a single live state file (snapshot_state.json) and renders a compact,
+overwrite-only Markdown snapshot (CONTEXT_SNAPSHOT.md) at the workspace root so
+any new Antigravity conversation can read it on Turn 1 to restore Drive anchors,
+active task state, and settled decisions without historical log noise.
 """
 
 from __future__ import annotations
@@ -19,9 +19,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-STATE_PATH = REPO_ROOT / ".agents" / "snapshot_state.json"
-SNAPSHOT_PATH = REPO_ROOT / ".agents" / "CONTEXT_SNAPSHOT.md"
+REPO_ROOT = Path(__file__).resolve().parent
+STATE_PATH = REPO_ROOT / "snapshot_state.json"
+SNAPSHOT_PATH = REPO_ROOT / "CONTEXT_SNAPSHOT.md"
 
 DEFAULT_STATE: dict[str, Any] = {
     "drive_workspace": {
@@ -205,7 +205,7 @@ def _render_snapshot(state: dict[str, Any]) -> str:
         f"| Branch / HEAD | `{git['branch']}` @ `{git['head']}` |\n"
         f"| Bundled Skills | {skills} (`ppt-master` **v{ppt_ver}**) |\n"
         "| Custom Assets | Brand: `huawei` · Layouts: `blm_strategy`, `omea_b2b_summit`, `financial_briefing_dense` · Stage: `blueprint-preview` · Doc: `docs/agents/ppt-master-evidence.md` |\n"
-        "| Fast Env Rebuild | `bash .agents/setup.sh --verify`（新云环境由 `.agents/environment.json` 自动触发） |\n\n"
+        "| Fast Env Rebuild | `bash setup.sh --verify`（新云环境由 `.agents/environment.json` 自动触发） |\n\n"
         "## 2. Google Drive Workspace\n\n"
         f"- **项目根目录**：`{drive['root_name']}` (`{drive['root_id']}`) — {drive['root_url']}\n\n"
         "| 分区 | Folder ID | 当前内容 |\n"
@@ -223,7 +223,7 @@ def _render_snapshot(state: dict[str, Any]) -> str:
         + "\n\n"
         "## 5. Refresh Command\n\n"
         "```bash\n"
-        'python3 .agents/snapshot.py update --task "<当前任务>" --stage "<阶段>" --next "<下一步>" --sync-drive --upload-drive\n'
+        'python3 snapshot.py update --task "<当前任务>" --stage "<阶段>" --next "<下一步>" --sync-drive --upload-drive\n'
         "```\n"
     )
 
@@ -249,7 +249,7 @@ def main() -> int:
 
     if args.cmd == "show":
         if not SNAPSHOT_PATH.is_file():
-            print("Snapshot not found. Run: python3 .agents/snapshot.py update", file=sys.stderr)
+            print("Snapshot not found. Run: python3 snapshot.py update", file=sys.stderr)
             return 1
         print(SNAPSHOT_PATH.read_text(encoding="utf-8"), end="")
         return 0
