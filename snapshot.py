@@ -49,6 +49,7 @@ DEFAULT_STATE: dict[str, Any] = {
         "已显式放弃旧版 5a（`_check_page_layouts_resolve` patch）与 5b（`verify_template_fidelity.py`），不再引入上游核心校验器补丁",
         "华为品牌字体统一使用 CSS 栈 `Arial, \"Microsoft YaHei\", sans-serif`（由 `svg_to_pptx.py` 自动写 `<a:latin>` + `<a:ea>`），禁止手动拆 `<tspan>`",
         "`cyber-ppt` 在 Linux/Antigravity 环境下使用 `PptxGenJS` + `export_ppt_render.sh`（LibreOffice + pdftoppm）+ `merge_verified_pages.py`（无损 OOXML 合并）",
+        "Google Drive `02_中间加工区` 仅存放 PPT 加工中间产物，不放置任何脚本或快照文件（快照仅保留在仓库根目录 `CONTEXT_SNAPSHOT.md`）",
     ],
     "drive_inventory": {},
 }
@@ -126,32 +127,6 @@ def _sync_drive_inventory(state: dict[str, Any]) -> dict[str, list[dict[str, str
     return inventory
 
 
-def _upload_snapshot_to_drive(state: dict[str, Any]) -> str:
-    mid_folder_id = state["drive_workspace"]["zones"]["02_中间加工区"]
-    rc, out, err = _run(["gdrive", "readonly", "ls", mid_folder_id, "--max", "50", "--json"])
-    if rc != 0:
-        return f"failed to list 02_中间加工区: {err}"
-    existing_id = None
-    try:
-        items = json.loads(out) if out else []
-        for item in items:
-            if item.get("name") == "CONTEXT_SNAPSHOT.md":
-                existing_id = item.get("id")
-                break
-    except json.JSONDecodeError:
-        pass
-
-    if existing_id:
-        rc, out, err = _run(["gdrive", "mutate", "update", existing_id, str(SNAPSHOT_PATH)])
-        if rc == 0:
-            return f"updated in-place ({existing_id})"
-        return f"update failed: {err or out}"
-    rc, out, err = _run(["gdrive", "mutate", "upload", str(SNAPSHOT_PATH), "--parent", mid_folder_id])
-    if rc == 0:
-        return f"uploaded ({out})"
-    return f"upload failed: {err or out}"
-
-
 def _load_state() -> dict[str, Any]:
     if STATE_PATH.is_file():
         return json.loads(STATE_PATH.read_text(encoding="utf-8"))
@@ -223,7 +198,7 @@ def _render_snapshot(state: dict[str, Any]) -> str:
         + "\n\n"
         "## 5. Refresh Command\n\n"
         "```bash\n"
-        'python3 snapshot.py update --task "<当前任务>" --stage "<阶段>" --next "<下一步>" --sync-drive --upload-drive\n'
+        'python3 snapshot.py update --task "<当前任务>" --stage "<阶段>" --next "<下一步>" --sync-drive\n'
         "```\n"
     )
 
@@ -240,7 +215,6 @@ def main() -> int:
     p_upd.add_argument("--decision", action="append", default=[], help="Add a settled decision (deduplicated)")
     p_upd.add_argument("--clear-decisions", action="store_true", help="Reset settled decisions before adding")
     p_upd.add_argument("--sync-drive", action="store_true", help="Refresh live file listings from the 3 Drive zones")
-    p_upd.add_argument("--upload-drive", action="store_true", help="Mirror CONTEXT_SNAPSHOT.md in-place to 02_中间加工区")
 
     sub.add_parser("show", help="Print current CONTEXT_SNAPSHOT.md")
     sub.add_parser("check", help="Quickly verify snapshot, repo, and Drive readiness")
@@ -266,7 +240,7 @@ def main() -> int:
         )
         return 0 if snap_ok else 1
 
-    # update (strict overwrite)
+    # update (strict overwrite; local workspace root only)
     state = _load_state()
     if args.task is not None:
         state["active_work"]["task"] = args.task
@@ -287,10 +261,6 @@ def main() -> int:
     _atomic_write(STATE_PATH, json.dumps(state, ensure_ascii=False, indent=2) + "\n")
     _atomic_write(SNAPSHOT_PATH, _render_snapshot(state))
     print(f"[SNAPSHOT] Overwrote {SNAPSHOT_PATH.relative_to(REPO_ROOT)}")
-
-    if args.upload_drive:
-        res = _upload_snapshot_to_drive(state)
-        print(f"[DRIVE] 02_中间加工区/CONTEXT_SNAPSHOT.md -> {res}")
     return 0
 
 
